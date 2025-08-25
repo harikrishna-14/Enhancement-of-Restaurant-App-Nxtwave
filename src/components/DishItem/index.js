@@ -6,7 +6,6 @@ import './index.css'
 
 const DishItem = ({dishDetails}) => {
   const {
-    dishId,
     dishName,
     dishType,
     dishPrice,
@@ -19,24 +18,16 @@ const DishItem = ({dishDetails}) => {
   } = dishDetails
 
   const [quantity, setQuantity] = useState(0)
-  const {
-    incrementCartItemQuantity,
-    decrementCartItemQuantity,
-    removeCartItem,
-  } = useContext(CartContext)
+  const {addCartItem} = useContext(CartContext)
 
   const onIncreaseQuantity = () => {
     setQuantity(prevState => prevState + 1)
-    incrementCartItemQuantity(dishDetails)
   }
   const onDecreaseQuantity = () => {
     setQuantity(prevState => (prevState > 0 ? prevState - 1 : 0))
-    if (quantity > 0) {
-      decrementCartItemQuantity(dishId)
-    } else {
-      removeCartItem(dishId)
-    }
   }
+
+  const onAddItemToCart = () => addCartItem({...dishDetails, quantity})
 
   const renderControllerButton = () => (
     <div className="controller-container d-flex align-items-center bg-success">
@@ -71,6 +62,15 @@ const DishItem = ({dishDetails}) => {
           <p className="addon-availability-text mb-0">
             Customizations available
           </p>
+        )}
+        {quantity > 0 && (
+          <button
+            type="button"
+            className="btn btn-outline-primary mt-3"
+            onClick={onAddItemToCart}
+          >
+            ADD TO CART
+          </button>
         )}
       </div>
 
